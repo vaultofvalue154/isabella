@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn about CallAMedic and the people-centered idea behind verified home healthcare in Ghana.">
+  <title>About CallAMedic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="about">
+  <nav class="nav" aria-label="Main navigation">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html" aria-label="CallAMedic home">CallAMedic</a>
+      <form class="nav-search" onsubmit="handleNavSearch(event)" role="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" id="navSearchInput" placeholder="Search..." aria-label="Search">
+        <button type="submit">Go</button>
+      </form>
+      <div class="nav-tabs">
+        <a class="nav-tab" href="index.html">Home</a>
+        <a class="nav-tab active" href="about.html">About</a>
+        <a class="nav-tab" href="booking.html">Book a Visit</a>
+        <a class="nav-tab" href="pharmacy.html">Pharmacy</a>
+        <a class="nav-tab" href="labs.html">Labs</a>
+        <a class="nav-tab" href="professionals.html">Apply as Pro</a>
+        <a class="nav-tab" href="contact.html">Contact</a>
+      </div>
+      <a class="cart-btn" href="contact.html">Talk to us</a>
+    </div>
+  </nav>
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="simple-page">
+    <div class="wrap">
+      <p class="eyebrow">ABOUT CALLAMEDIC</p>
+      <h1 class="section-title">Care feels better when it feels <em>human.</em></h1>
+      <p class="lead page-lead">When someone is unwell, families should not have to spend hours guessing who to trust. CallAMedic is a simple way to find dependable care, ask questions, and bring support closer to home.</p>
+      <div class="human-grid">
+        <article class="human-card"><h3>We start with listening.</h3><p>Every family has a different situation. Our goal is to make the first step less stressful, with clear information and people who understand that healthcare is personal.</p></article>
+        <article class="human-card"><h3>Trust should be visible.</h3><p>Profiles show credentials, experience, service areas, and patient feedback so you can make an informed choice before inviting someone into your home.</p></article>
+        <article class="human-card"><h3>Local care matters.</h3><p>CallAMedic is designed around Ghanaian patients, professionals, pharmacies, and laboratories. Better care begins with understanding the community it serves.</p></article>
+        <article class="human-card"><h3>Small steps still count.</h3><p>This student project begins with booking, medicine discovery, lab connections, and records. Each feature is meant to make one part of a difficult day easier.</p></article>
+      </div>
+      <section class="promise-section">
+        <p class="eyebrow">OUR PROMISE</p>
+        <h2 class="section-title promise-title">No confusing language. No rushed decisions. Just a clearer path to care.</h2>
+        <p class="lead page-lead">CallAMedic is a front-end concept today, but it is built around a real need: helping people feel informed, respected, and supported when they are looking after their health or someone they love.</p>
+      </section>
+    </div>
+  </main>
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <div class="foot-brand">CallAMedic</div>
+          <p class="foot-desc">A verification-first home healthcare marketplace for Ghana, connecting licensed professionals with households that need care at home.</p>
+        </div>
+        <div class="foot-col">
+          <h5>Platform</h5>
+          <a href="index.html">Home</a>
+          <a href="booking.html">Book a Visit</a>
+          <a href="pharmacy.html">Pharmacy</a>
+          <a href="labs.html">Labs</a>
+        </div>
+        <div class="foot-col">
+          <h5>For professionals</h5>
+          <a href="professionals.html">Apply to join</a>
+          <a href="#">License requirements</a>
+          <a href="#">Payout schedule</a>
+        </div>
+        <div class="foot-col">
+          <h5>Contact</h5>
+          <a href="contact.html">Get in touch</a>
+          <a href="#">Support</a>
+          <a href="#">FAQ</a>
+        </div>
+      </div>
+      <div class="foot-sitemap">
+        <div class="foot-sitemap-title">Sitemap</div>
+        <div class="foot-sitemap-links">
+          <a href="index.html">Home</a>
+          <span class="sitemap-sep">|</span>
+          <a href="about.html">About</a>
+          <span class="sitemap-sep">|</span>
+          <a href="booking.html">Book a Visit</a>
+          <span class="sitemap-sep">|</span>
+          <a href="pharmacy.html">Pharmacy</a>
+          <span class="sitemap-sep">|</span>
+          <a href="labs.html">Labs</a>
+          <span class="sitemap-sep">|</span>
+          <a href="professionals.html">Apply as Pro</a>
+          <span class="sitemap-sep">|</span>
+          <a href="contact.html">Contact</a>
+          <span class="sitemap-sep">|</span>
+          <a href="records.html">My Records</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>2026 CallAMedic student concept prototype.</span>
+        <span>Built on N&amp;MC Ghana verification standards.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

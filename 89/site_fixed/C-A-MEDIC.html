@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="theme-color" content="#0B3B38">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>CallAMedic - Verified Home Healthcare, Ghana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="grain" data-page="home">
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="14.5" stroke="#0B3B38" stroke-width="1.4" />
+          <circle cx="16" cy="16" r="10.5" stroke="#0B3B38" stroke-width="1" stroke-dasharray="1.6 3" />
+          <path d="M16 9v14M9 16h14" stroke="#8C3B2E" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        CallAMedic
+      </div>
+      <form class="nav-search" onsubmit="handleNavSearch(event)" role="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" id="navSearchInput" placeholder="Search..." aria-label="Search">
+        <button type="submit">Go</button>
+      </form>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+      <div class="nav-tabs">
+        <button class="nav-tab active" data-tab="home">Home</button>
+        <a class="nav-tab" href="about.html">About</a>
+        <button class="nav-tab" data-tab="booking">Book a Visit</button>
+        <button class="nav-tab" data-tab="pharmacy">Pharmacy <span class="tab-badge"
+            id="pharmacyBadge">0</span></button>
+        <button class="nav-tab" data-tab="labs">Labs</button>
+        <button class="nav-tab" data-tab="apply">Apply as Pro</button>
+        <a class="nav-tab" href="contact.html">Contact</a>
+        <button class="nav-tab" data-tab="records" id="recordsTab" style="display:none;">My Records</button>
+      </div>
+      <div class="nav-right">
+        <button class="cart-btn" id="cartToggle" onclick="toggleCartModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+          </svg>
+          Cart <span class="cart-count empty" id="cartCount">0</span>
+        </button>
+        <!-- Signed-out state -->
+        <button class="auth-btn" id="authSignInBtn" onclick="openAuthModal()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          Sign In
+        </button>
+        <!-- Signed-in state -->
+        <div class="auth-avatar" id="authAvatar" style="display:none;" onclick="toggleAuthMenu(event)"></div>
+        <div class="auth-menu" id="authMenu">
+          <div class="auth-menu-item" onclick="switchTab('records');closeAuthMenu();">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+            </svg>
+            My Records
+          </div>
+          <div class="auth-menu-item" onclick="openProfileEdit();closeAuthMenu();">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            Edit Profile
+          </div>
+          <div class="auth-menu-item" id="adminMenuLink" onclick="window.location.href='admin.html';closeAuthMenu();" style="display:none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            Admin Dashboard
+          </div>
+          <div class="auth-menu-divider"></div>
+          <div class="auth-menu-item" onclick="signOut();" style="color:var(--red);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            Sign Out
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HOME TAB ===== -->
+  <div class="tab-content active" id="tab-home">
+
+  <!-- ===== HERO SECTION ===== -->
+  <header class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span>CARE THAT MEETS YOU AT HOME - GHANA</div>
+          <h1 class="headline">Care at home, with someone you can <em>trust.</em></h1>
+          <p class="hero-sub">When you or someone you love needs help, finding care should feel simple. Meet trained professionals, understand your options, and book support that comes to you.</p>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="switchTab('booking')">Book a home visit</button>
+            <button class="btn-ghost"
+              onclick="document.getElementById('verification').scrollIntoView({behavior:'smooth'})">How verification
+              works</button>
+          </div>
+          <div class="hero-trust">
+            <div class="trust-stat"><b>3-layer</b><span>council + institution + police checks</span></div>
+            <div class="trust-stat"><b>100K+</b><span>licensed professionals seeking work in Ghana</span></div>
+            <div class="trust-stat"><b>GH escrow</b><span>held until visit is confirmed</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="seal-wrap">
+            <svg class="seal-ring" width="320" height="320" viewBox="0 0 340 340">
+              <circle cx="170" cy="170" r="164" fill="none" stroke="#0E4F4A" stroke-width="1" opacity="0.25" />
+              <circle cx="170" cy="170" r="140" fill="#0B3B38" />
+              <circle cx="170" cy="170" r="140" fill="none" stroke="#C08A28" stroke-width="1.5"
+                stroke-dasharray="2 6" />
+              <path id="ringpath" fill="none" d="M 170,170 m -112,0 a 112,112 0 1,1 224,0 a 112,112 0 1,1 -224,0" />
+              <text font-family="IBM Plex Mono" font-size="11.5" fill="#EFF1EA" letter-spacing="3">
+                <textPath href="#ringpath" startOffset="0%">CALLAMEDIC  VERIFIED HEALTH PROFESSIONAL  N&MC  GHANA 
+                  CALLAMEDIC  VERIFIED HEALTH PROFESSIONAL  N&MC  GHANA </textPath>
+              </text>
+              <g transform="translate(170,170)">
+                <path d="M-32,-4 L-14,-4 L-8,-20 L2,14 L10,-4 L32,-4" fill="none" stroke="#DCEAE6" stroke-width="2.4"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+            </svg>
+            <div class="float-card booking">
+              <div class="fc-top"><span class="fc-label">Visit</span><span class="status-pill"><span
+                    class="p-dot"></span>Confirmed</span></div>
+              <div class="fc-main">Wound dressing</div>
+              <div style="font-size:12px;color:#55605C;margin-top:4px;">Today  4:30 PM  East Legon</div>
+            </div>
+            <div class="float-card badge">
+              <div class="fc-top"><span class="fc-label">Escrow</span></div>
+              <div class="fc-main">GHS 180.00</div>
+              <div style="font-size:12px;color:#55605C;margin-top:4px;">Released on confirmation</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="pulse-divider"><svg viewBox="0 0 1200 46" preserveAspectRatio="none">
+        <path d="M0,23 L280,23 L310,4 L335,42 L360,23 L1200,23" />
+      </svg></div>
+
+  <!-- ===== PROBLEM SECTION ===== -->
+  <section class="problem">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-eyebrow">Why CallAMedic exists</span>
+          <h2 class="section-title">Finding help should not feel like another emergency.</h2>
+          <p class="section-desc">Families often rely on hurried recommendations, unanswered calls, or long trips to find support. CallAMedic brings the important details together so you can choose care that fits your situation.</p>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-cell"><b>~100,000</b><span>trained health professionals unemployed in Ghana, end of
+              2025</span></div>
+          <div class="stat-cell"><b>48,878</b><span>of them registered nurses from the 2021 licensing batches
+              alone</span></div>
+          <div class="stat-cell"><b>74.1M</b><span>registered mobile money accounts nationwide  the rails CallAMedic
+              pays through</span></div>
+          <div class="stat-cell"><b>1:8,000</b><span>Ghana's doctor-to-patient ratio, against a WHO benchmark of
+              1:1,000</span></div>
+        </div>
+        <div class="stat-source">SOURCE  Ministry of Health parliamentary disclosures (2025); Nursing &amp; Midwifery
+          Council of Ghana; IMARC Mobile Money Report (2025); WHO AFRO</div>
+      </div>
+    </section>
+
+  <!-- ===== VERIFICATION SECTION ===== -->
+  <section id="verification">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-eyebrow">Trust architecture</span>
+          <h2 class="section-title">Nobody gets listed without three independent checks.</h2>
+        </div>
+        <div class="ledger">
+          <div class="ledger-steps">
+            <div class="ledger-step">
+              <div class="step-mark"><svg viewBox="0 0 24 24" fill="none">
+                  <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg></div>
+              <div>
+                <div class="step-title">Council license check</div>
+                <div class="step-desc">License number cross-checked against the Nursing &amp; Midwifery Council, Medical
+                  &amp; Dental Council, or Allied Health Professions Council register.</div><span
+                  class="step-tag">N&amp;MC / MDC / AHPC</span>
+              </div>
+            </div>
+            <div class="ledger-step">
+              <div class="step-mark"><svg viewBox="0 0 24 24" fill="none">
+                  <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg></div>
+              <div>
+                <div class="step-title">Training institution accreditation</div>
+                <div class="step-desc">The applicant's training institution is matched against the council's published
+                  list of accredited programmes.</div><span class="step-tag">Institution registry</span>
+              </div>
+            </div>
+            <div class="ledger-step">
+              <div class="step-mark"><svg viewBox="0 0 24 24" fill="none">
+                  <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg></div>
+              <div>
+                <div class="step-title">Police clearance certificate</div>
+                <div class="step-desc">A CID-issued Police Clearance Certificate is required  because a home visit
+                  means entering someone's private residence.</div><span class="step-tag">Ghana Police CID</span>
+              </div>
+            </div>
+            <div class="ledger-step">
+              <div class="step-mark"><svg viewBox="0 0 24 24" fill="none">
+                  <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg></div>
+              <div>
+                <div class="step-title">Annual re-verification</div>
+                <div class="step-desc">Licenses are re-checked on each council's renewal cycle, and every visit feeds a
+                  rating that's reviewed.</div><span class="step-tag">Ongoing</span>
+              </div>
+            </div>
+          </div>
+          <div class="doc-card">
+            <div class="doc-head">
+              <div>
+                <div class="dh-title serif">Verification Record</div>
+                <div style="font-size:12px;color:#55605C;margin-top:4px;">CallAMedic Credentialing File</div>
+              </div>
+              <div class="dh-id">REF  CM-2026-08841</div>
+            </div>
+            <div class="doc-row"><span>Full name</span><span>A. Osei-Mensah, RN</span></div>
+            <div class="doc-row"><span>Council</span><span>N&amp;MC Ghana</span></div>
+            <div class="doc-row"><span>License no.</span><span>NMC-GH-77219</span></div>
+            <div class="doc-row"><span>License status</span><span>ACTIVE</span></div>
+            <div class="doc-row"><span>Institution</span><span>ACCREDITED</span></div>
+            <div class="doc-row"><span>Police clearance</span><span>ON FILE</span></div>
+            <div class="doc-row"><span>Renewal due</span><span>MAR 2027</span></div>
+            <div class="doc-row" style="border-bottom:none;"><span>Patient rating</span><span>4.9 / 5 (211)</span></div>
+            <svg class="doc-stamp" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="54" fill="none" stroke="#8C3B2E" stroke-width="2" />
+              <circle cx="60" cy="60" r="46" fill="none" stroke="#8C3B2E" stroke-width="1" stroke-dasharray="1 4" />
+              <path id="stamppath" fill="none" d="M 60,60 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" /><text
+                font-family="IBM Plex Mono" font-size="7.5" fill="#8C3B2E" letter-spacing="1.5" font-weight="600">
+                <textPath href="#stamppath" startOffset="2%">VERIFIED  CALLAMEDIC </textPath>
+              </text>
+              <path d="M44 62l10 10 24-26" fill="none" stroke="#8C3B2E" stroke-width="4" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <!-- ===== PROFESSIONALS SECTION ===== -->
+  <section id="professionals" style="background:var(--paper-2);">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-eyebrow">Available near you</span>
+          <h2 class="section-title">Every profile here has cleared all three checks.</h2>
+        </div>
+        <div class="pro-grid" id="proGrid">
+          <!-- Professionals injected by JS -->
+        </div>
+      </div>
+    </section>
+
+  <!-- ===== TESTIMONIALS SECTION ===== -->
+  <section id="stories" class="testi">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-eyebrow">From households and professionals</span>
+          <h2 class="section-title">What verification and escrow actually change.</h2>
+        </div>
+        <div class="testi-grid">
+          <div class="testi-card">
+            <div class="star-display"><span class="star filled"></span><span class="star filled"></span><span
+                class="star filled"></span><span class="star filled"></span><span class="star filled"></span></div>
+            <p class="testi-quote">"I checked her license number myself before she arrived. That mattered more to me
+              than any star rating would have."</p>
+            <div class="testi-who">
+              <div class="testi-dot" style="background:#0E4F4A;"></div>
+              <div>
+                <div class="testi-name">Household in Dansoman</div>
+                <div class="testi-loc">Booked post-surgical care</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="star-display"><span class="star filled"></span><span class="star filled"></span><span
+                class="star filled"></span><span class="star filled"></span><span class="star filled"></span></div>
+            <p class="testi-quote">"I graduated in 2022 and I'm still waiting for a Ministry posting. CallAMedic is the
+              first place my license has actually earned me an income."</p>
+            <div class="testi-who">
+              <div class="testi-dot" style="background:#8C3B2E;"></div>
+              <div>
+                <div class="testi-name">Registered Nurse</div>
+                <div class="testi-loc">2022 licensing batch</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="star-display"><span class="star filled"></span><span class="star filled"></span><span
+                class="star filled"></span><span class="star filled"></span><span class="star"></span></div>
+            <p class="testi-quote">"Knowing the money was held until the visit was confirmed made it an easy 'yes' 
+              that's exactly how MoMo already works for me."</p>
+            <div class="testi-who">
+              <div class="testi-dot" style="background:#C08A28;"></div>
+              <div>
+                <div class="testi-name">Household in Tema</div>
+                <div class="testi-loc">Weekly elder care</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <!-- ===== CALL TO ACTION ===== -->
+  <section class="cta-band">
+      <div class="wrap">
+        <h2 class="serif">You do not have to figure it out alone.</h2>
+        <p>Book a home visit, find a nearby pharmacy or laboratory, or join our care community. We are here to make the next step feel a little clearer.</p>
+        <div class="cta-actions">
+          <button class="btn-primary" onclick="switchTab('booking')">Book a home visit</button>
+          <button class="btn-ghost" onclick="switchTab('apply')">Apply as a professional</button>
+          <button class="btn-ghost" onclick="switchTab('labs')">Register a laboratory</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===== BOOKING TAB ===== -->
+  <div class="tab-content" id="tab-booking">
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-eyebrow">Book a home visit</span>
+          <h2 class="section-title">Schedule care that comes to you.</h2>
+          <p class="section-desc">Tell us what you need, choose a professional, and select a time that works for your family. You will always see the details before you confirm.</p>
+        </div>
+        <div class="booking-layout">
+          <div class="booking-form">
+            <div class="form-group">
+              <label class="form-label">Select Service</label>
+              <div class="service-options">
+                <div class="service-option" data-service="Wound Care" data-price="180" onclick="selectService(this)">
+                  <input type="file" accept="image/*" id="img-wound-care" class="so-file-input" onchange="handleServiceImage(this, this.nextElementSibling.querySelector('img'))">
+                  <div class="so-img-wrap">
+                    <img src="assets/images/wound-care.jpg" alt="Wound Care" onerror="this.parentElement.classList.add('no-img')">
+                    <div class="so-fallback" onclick="event.stopPropagation();triggerImageUpload('img-wound-care')"><span></span><span class="fallback-label">Add Image</span></div>
+                  </div>
+                  <div class="so-details">
+                    <div class="so-name">Wound Care</div>
+                    <div class="so-price">From GHS 180</div>
+                  </div>
+                </div>
+                <div class="service-option" data-service="Maternal & Postnatal" data-price="200" onclick="selectService(this)">
+                  <input type="file" accept="image/*" id="img-maternal" class="so-file-input" onchange="handleServiceImage(this, this.nextElementSibling.querySelector('img'))">
+                  <div class="so-img-wrap">
+                    <img src="assets/images/maternal.jpg" alt="Maternal & Postnatal" onerror="this.parentElement.classList.add('no-img')">
+                    <div class="so-fallback" onclick="event.stopPropagation();triggerImageUpload('img-maternal')"><span></span><span class="fallback-label">Add Image</span></div>
+                  </div>
+                  <div class="so-details">
+                    <div class="so-name">Maternal & Postnatal</div>
+                    <div class="so-price">From GHS 200</div>
+                  </div>
+                </div>
+                <div class="service-option" data-service="Elder Care" data-price="190" onclick="selectService(this)">
+                  <input type="file" accept="image/*" id="img-elder-care" class="so-file-input" onchange="handleServiceImage(this, this.nextElementSibling.querySelector('img'))">
+                  <div class="so-img-wrap">
+                    <img src="assets/images/elder-care.jpg" alt="Elder Care" onerror="this.parentElement.classList.add('no-img')">
+                    <div class="so-fallback" onclick="event.stopPropagation();triggerImageUpload('img-elder-care')"><span></span><span class="fallback-label">Add Image</span></div>
+                  </div>
+                  <div class="so-details">
+                    <div class="so-name">Elder Care</div>
+                    <div class="so-price">From GHS 190</div>
+                  </div>
+                </div>
+                <div class="service-option" data-service="Physiotherapy" data-price="160" onclick="selectService(this)">
+                  <input type="file" accept="image/*" id="img-physiotherapy" class="so-file-input" onchange="handleServiceImage(this, this.nextElementSibling.querySelector('img'))">
+                  <div class="so-img-wrap">
+                    <img src="assets/images/physiotherapy.jpg" alt="Physiotherapy" onerror="this.parentElement.classList.add('no-img')">
+                    <div class="so-fallback" onclick="event.stopPropagation();triggerImageUpload('img-physiotherapy')"><span></span><span class="fallback-label">Add Image</span></div>
+                  </div>
+                  <div class="so-details">
+                    <div class="so-name">Physiotherapy</div>
+                    <div class="so-price">From GHS 160</div>
+                  </div>
+                </div>
+                <div class="service-option" data-service="General Consultation" data-price="240" onclick="selectService(this)">
+                  <input type="file" accept="image/*" id="img-consultation" class="so-file-input" onchange="handleServiceImage(this, this.nextElementSibling.querySelector('img'))">
+                  <div class="so-img-wrap">
+                    <img src="assets/images/consultation.jpg" alt="General Consultation" onerror="this.parentElement.classList.add('no-img')">
+                    <div class="so-fallback" onclick="event.stopPropagation();triggerImageUpload('img-consultation')"><span></span><span class="fallback-label">Add Image</span></div>
+                  </div>
+                  <div class="so-details">
+                    <div class="so-name">General Consultation</div>
+                    <div class="so-price">From GHS 240</div>
+                  </div>
+                </div>
+                <div class="service-option" data-service="Lab Sampling" data-price="120" onclick="selectService(this)">
+                  <input type="file" accept="image/*" id="img-lab-sampling" class="so-file-input" onchange="handleServiceImage(this, this.nextElementSibling.querySelector('img'))">
+                  <div class="so-img-wrap">
+                    <img src="assets/images/lab-sampling.jpg" alt="Lab Sampling" onerror="this.parentElement.classList.add('no-img')">
+                    <div class="so-fallback" onclick="event.stopPropagation();triggerImageUpload('img-lab-sampling')"><span></span><span class="fallback-label">Add Image</span></div>
+                  </div>
+                  <div class="so-details">
+                    <div class="so-name">Lab Sampling</div>
+                    <div class="so-price">From GHS 120</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Choose Professional</label>
+              <div class="professional-select" id="bookingProList"></div>
+            </div>
+
+            <div class="form-group">
+              <div class="form-row">
+                <div>
+                  <label class="form-label" for="bookDate">Preferred Date</label>
+                  <input type="date" class="form-input" id="bookDate">
+                </div>
+                <div>
+                  <label class="form-label" for="bookTime">Preferred Time</label>
+                  <select class="form-select" id="bookTime">
+                    <option value="">Select time</option>
+                    <option>8:00 AM</option>
+                    <option>9:00 AM</option>
+                    <option>10:00 AM</option>
+                    <option>11:00 AM</option>
+                    <option>12:00 PM</option>
+                    <option>1:00 PM</option>
+                    <option>2:00 PM</option>
+                    <option>3:00 PM</option>
+                    <option>4:00 PM</option>
+                    <option>5:00 PM</option>
+                    <option>6:00 PM</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Your Details</label>
+              <input type="text" class="form-input" placeholder="Full name" id="bookName" style="margin-bottom:12px;"
+                aria-label="Full name">
+              <input type="tel" class="form-input" placeholder="Phone number (e.g. 024 XXX XXXX)" id="bookPhone"
+                style="margin-bottom:12px;" aria-label="Phone number">
+              <input type="text" class="form-input" placeholder="Address / Area (e.g. East Legon, Accra)"
+                id="bookAddress" style="margin-bottom:12px;" aria-label="Address">
+              <textarea class="form-textarea" placeholder="Describe your care needs (optional)" id="bookNotes"
+                aria-label="Care needs description"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="bookPayment">Payment Method</label>
+              <select class="form-select" id="bookPayment">
+                <option value="momo">MTN Mobile Money</option>
+                <option value="telecel">Telecel Cash</option>
+                <option value="at">AT Money</option>
+                <option value="bank">Bank Transfer</option>
+                <option value="cash">Cash on Visit</option>
+              </select>
+              <div class="form-hint">Payment is held in escrow until your visit is confirmed complete.</div>
+            </div>
+
+            <button class="btn-primary" style="width:100%;justify-content:center;margin-top:8px;"
+              onclick="confirmBooking()">Proceed to Payment  </button>
+          </div>
+
+          <div class="booking-summary">
+            <h3
+              style="font-family:'DM Serif Display',serif;font-size:18px;font-weight:600;color:var(--teal-900);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line);">
+              Booking Summary</h3>
+            <div class="summary-row"><span>Service</span><span id="sumService"></span></div>
+            <div class="summary-row"><span>Professional</span><span id="sumPro"></span></div>
+            <div class="summary-row"><span>Date</span><span id="sumDate"></span></div>
+            <div class="summary-row"><span>Time</span><span id="sumTime"></span></div>
+            <div class="summary-row"><span>Service fee</span><span id="sumServiceFee">GHS 0</span></div>
+            <div class="summary-row"><span>Platform fee (5%)</span><span id="sumFee">GHS 0</span></div>
+            <div class="summary-row total"><span>Total</span><span id="sumTotal">GHS 0</span></div>
+            <div
+              style="margin-top:20px;padding:14px;background:var(--teal-100);border-radius:6px;font-size:12.5px;color:var(--teal-800);line-height:1.5;">
+              <strong>Escrow protection:</strong> Your payment is held securely and only released once the professional
+              completes the visit and you confirm.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== PHARMACY TAB ===== -->
+  <div class="tab-content" id="tab-pharmacy">
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-eyebrow">Online Pharmacy</span>
+          <h2 class="section-title">Find the medicines you need, without the extra trip.</h2>
+          <p class="section-desc">Browse medicines from trusted pharmacy partners. We will clearly flag any item that needs a prescription, so there are no surprises.</p>
+        </div>
+
+        <div class="drug-search">
+          <input type="text" placeholder="Search medications..." id="drugSearchInput" oninput="filterDrugs()">
+        </div>
+        <div class="drug-filters" style="align-items:center;">
+          <button class="filter-btn active" data-filter="all" onclick="filterCategory(this,'all')">All</button>
+          <button class="filter-btn" data-filter="pain" onclick="filterCategory(this,'pain')">Pain Relief</button>
+          <button class="filter-btn" data-filter="antibiotics"
+            onclick="filterCategory(this,'antibiotics')">Antibiotics</button>
+          <button class="filter-btn" data-filter="chronic" onclick="filterCategory(this,'chronic')">Chronic
+            Care</button>
+          <button class="filter-btn" data-filter="vitamins" onclick="filterCategory(this,'vitamins')">Vitamins</button>
+          <button class="filter-btn" data-filter="firstaid" onclick="filterCategory(this,'firstaid')">First Aid</button>
+          <button class="add-drug-btn" style="margin-left:auto;" onclick="openAddDrugModal()">+ Add Drug</button>
+        </div>
+
+        <div class="pharmacy-layout">
+          <div class="drug-grid" id="drugGrid">
+            <!-- Drugs injected by JS -->
+          </div>
+
+          <div class="cart-sidebar" id="cartSidebar">
+            <h3>Your Cart</h3>
+            <div id="cartItems">
+              <div class="cart-empty">
+                <div class="ce-icon"></div>
+                <p>Your cart is empty</p>
+              </div>
+            </div>
+            <div class="cart-totals" id="cartTotals" style="display:none;">
+              <div class="cart-total-row"><span>Subtotal</span><span id="cartSubtotal">GHS 0</span></div>
+              <div class="cart-total-row"><span>Delivery</span><span id="cartDelivery">GHS 15</span></div>
+              <div class="cart-total-row grand"><span>Total</span><span id="cartGrandTotal">GHS 15</span></div>
+              <button class="cart-checkout" onclick="checkoutCart()">Proceed to Checkout  </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== APPLY TAB ===== -->
+  <div class="tab-content" id="tab-apply">
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-eyebrow">Join CallAMedic</span>
+          <h2 class="section-title">You trained to care. Let more people find you.</h2>
+          <p class="section-desc">Share your experience with us. We will guide you through each step and keep you updated while your credentials are reviewed.</p>
+        </div>
+        <div class="apply-layout">
+          <div class="apply-form">
+            <h3
+              style="font-family:'DM Serif Display',serif;font-size:22px;font-weight:600;color:var(--teal-900);margin-bottom:24px;">
+              Application Form</h3>
+
+            <div class="form-group" style="text-align:center;">
+              <label class="form-label" style="text-align:left;">Profile Photo</label>
+              <div class="photo-upload" id="profilePhotoUpload"
+                onclick="document.getElementById('profilePhotoInput').click()">
+                <div id="profilePhotoPlaceholder">
+                  <div class="pa-icon"></div>
+                  <div class="pa-text">Upload</div>
+                </div>
+                <img id="profilePhotoPreview" style="display:none;" alt="Profile">
+              </div>
+              <input type="file" id="profilePhotoInput" accept="image/*" style="display:none;"
+                onchange="handleProfilePhoto(event)">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="apFirstName">First Name</label>
+                <input type="text" class="form-input" placeholder="First name" id="apFirstName">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="apLastName">Last Name</label>
+                <input type="text" class="form-input" placeholder="Last name" id="apLastName">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="apEmail">Email Address</label>
+              <input type="email" class="form-input" placeholder="you@example.com" id="apEmail">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="apPhone">Phone Number</label>
+              <input type="tel" class="form-input" placeholder="024 XXX XXXX" id="apPhone">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="apCategory">Professional Category</label>
+                <select class="form-select" id="apCategory">
+                  <option value="">Select category</option>
+                  <option>Registered Nurse</option>
+                  <option>Midwife</option>
+                  <option>Physician Assistant</option>
+                  <option>Physiotherapist</option>
+                  <option>Lab Technician</option>
+                  <option>Pharmacist</option>
+                  <option>Other Allied Health</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="apExperience">Years of Experience</label>
+                <select class="form-select" id="apExperience">
+                  <option value="">Select</option>
+                  <option>Less than 1 year</option>
+                  <option>1 years</option>
+                  <option>3 years</option>
+                  <option>5 years</option>
+                  <option>10+ years</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="apCouncil">Council</label>
+              <select class="form-select" id="apCouncil">
+                <option value="">Select your council</option>
+                <option>Nursing & Midwifery Council (N&MC)</option>
+                <option>Medical & Dental Council (MDC)</option>
+                <option>Allied Health Professions Council (AHPC)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="apLicense">License Number</label>
+              <input type="text" class="form-input" placeholder="e.g. NMC-GH-77219" id="apLicense">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="apInstitution">Training Institution</label>
+              <input type="text" class="form-input" placeholder="e.g. University of Ghana School of Nursing"
+                id="apInstitution">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="apSkills">Specialization / Skills</label>
+              <input type="text" class="form-input" placeholder="e.g. Wound care, IV therapy, postnatal care"
+                id="apSkills">
+              <div class="form-hint">Separate skills with commas</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="apCity">Location (City)</label>
+              <select class="form-select" id="apCity">
+                <option value="">Select city</option>
+                <option>Accra</option>
+                <option>Tema</option>
+                <option>Kumasi</option>
+                <option>Takoradi</option>
+                <option>Cape Coast</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Upload Documents</label>
+              <div class="upload-zone" id="docUploadZone" onclick="document.getElementById('docUploadInput').click()"
+                ondragover="event.preventDefault();this.classList.add('dragover')"
+                ondragleave="this.classList.remove('dragover')" ondrop="handleDocDrop(event)">
+                <div class="uz-icon"></div>
+                <div class="uz-text">Click or drag files here to upload</div>
+                <div class="uz-hint">License certificate, police clearance, ID card (PDF, JPG, PNG  max 5MB each)</div>
+              </div>
+              <input type="file" id="docUploadInput" multiple accept=".pdf,.jpg,.jpeg,.png" style="display:none;"
+                onchange="handleDocUpload(event)">
+              <div class="upload-preview" id="docPreview"></div>
+            </div>
+
+            <button class="btn-primary" style="width:100%;justify-content:center;" onclick="submitApplication()">Submit
+              Application  </button>
+          </div>
+
+          <div class="apply-info">
+            <div class="ai-card">
+              <h3>Requirements</h3>
+              <p>Before applying, make sure you have:</p>
+              <ul>
+                <li>Valid council-issued license</li>
+                <li>Police Clearance Certificate from Ghana Police CID</li>
+                <li>Training institution certificate</li>
+                <li>Government-issued photo ID</li>
+                <li>Active mobile money wallet for payouts</li>
+              </ul>
+            </div>
+            <div class="ai-card">
+              <h3>How it works</h3>
+              <p>After submitting your application:</p>
+              <ul>
+                <li>Your council license is cross-checked within 48 hours</li>
+                <li>Training institution accreditation is verified</li>
+                <li>Police clearance certificate is validated</li>
+                <li>Once verified, your profile goes live</li>
+                <li>Start receiving booking requests immediately</li>
+              </ul>
+            </div>
+            <div class="ai-card">
+              <h3>Payout schedule</h3>
+              <p>Payments are released from escrow to your MoMo wallet within 24 hours of visit confirmation. CallAMedic
+                charges a 5% platform fee on each completed booking.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- REVIEWS -->
+        <div class="reviews-section" style="margin-top:48px;">
+          <div class="section-head" style="margin-bottom:32px;">
+            <span class="section-eyebrow">Community Reviews</span>
+            <h2 class="section-title">What people are saying about CallAMedic.</h2>
+          </div>
+
+          <div class="review-form">
+            <h3>Leave a Review</h3>
+            <div class="form-group">
+              <label class="form-label">Your Rating</label>
+              <div class="star-rating" id="reviewStars">
+                <input type="radio" id="star5" name="rating" value="5"><label for="star5"></label>
+                <input type="radio" id="star4" name="rating" value="4"><label for="star4"></label>
+                <input type="radio" id="star3" name="rating" value="3"><label for="star3"></label>
+                <input type="radio" id="star2" name="rating" value="2"><label for="star2"></label>
+                <input type="radio" id="star1" name="rating" value="1"><label for="star1"></label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reviewName">Your Name</label>
+              <input type="text" class="form-input" placeholder="Your name" id="reviewName">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reviewText">Your Review</label>
+              <textarea class="form-textarea" placeholder="Tell us about your experience..." id="reviewText"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Upload Photo (optional)</label>
+              <div class="upload-zone" style="padding:20px;"
+                onclick="document.getElementById('reviewPhotoInput').click()"
+                ondragover="event.preventDefault();this.classList.add('dragover')"
+                ondragleave="this.classList.remove('dragover')" ondrop="handleReviewPhotoDrop(event)">
+                <div class="uz-text" style="font-size:13px;"> Click or drag to add a photo</div>
+              </div>
+              <input type="file" id="reviewPhotoInput" accept="image/*" style="display:none;"
+                onchange="handleReviewPhoto(event)">
+              <div class="upload-preview" id="reviewPhotoPreview"></div>
+            </div>
+            <button class="btn-primary btn-sm" onclick="submitReview()">Submit Review</button>
+          </div>
+
+          <div class="review-list" id="reviewList">
+            <!-- Reviews injected by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== LABS TAB ===== -->
+  <div class="tab-content" id="tab-labs">
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-eyebrow">Partner Laboratories</span>
+          <h2 class="section-title">Make testing easier for the people who need it.</h2>
+          <p class="section-desc">Register your laboratory to receive home-collected samples from CallAMedic
+            professionals. All labs must hold a valid FDA Ghana laboratory license.</p>
+        </div>
+        <div class="lab-layout">
+          <div class="lab-form">
+            <h3
+              style="font-family:'DM Serif Display',serif;font-size:22px;font-weight:600;color:var(--teal-900);margin-bottom:24px;">
+              Register Your Laboratory</h3>
+
+            <div class="form-group" style="text-align:center;">
+              <label class="form-label" style="text-align:left;">Lab Logo</label>
+              <div class="photo-upload-circle" id="labLogoUpload"
+                onclick="document.getElementById('labLogoInput').click()">
+                <div id="labLogoPlaceholder">
+                  <div class="pa-icon"></div>
+                  <div class="pa-text">Upload</div>
+                </div>
+                <img id="labLogoPreview" style="display:none;" alt="Lab logo">
+              </div>
+              <input type="file" id="labLogoInput" accept="image/*" style="display:none;"
+                onchange="handleLabLogo(event)">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="labName">Laboratory Name</label>
+              <input type="text" class="form-input" placeholder="e.g. Accra Clinical Labs" id="labName">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="labContact">Contact Person</label>
+                <input type="text" class="form-input" placeholder="Full name" id="labContact">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="labPhone">Phone Number</label>
+                <input type="tel" class="form-input" placeholder="024 XXX XXXX" id="labPhone">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="labEmail">Email Address</label>
+              <input type="email" class="form-input" placeholder="info@lab.example.com" id="labEmail">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="labAddress">Lab Address / City</label>
+              <input type="text" class="form-input" placeholder="e.g. Osu, Accra" id="labAddress">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="labLicense">FDA Ghana License Number</label>
+              <input type="text" class="form-input" placeholder="e.g. FDA-LAB-00123" id="labLicense">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Specializations</label>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;">
+                <label style="display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;"><input
+                    type="checkbox" value="Blood Analysis" class="lab-spec"> Blood Analysis</label>
+                <label style="display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;"><input
+                    type="checkbox" value="Urine Analysis" class="lab-spec"> Urine Analysis</label>
+                <label style="display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;"><input
+                    type="checkbox" value="Malaria Testing" class="lab-spec"> Malaria Testing</label>
+                <label style="display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;"><input
+                    type="checkbox" value="HIV Testing" class="lab-spec"> HIV Testing</label>
+                <label style="display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;"><input
+                    type="checkbox" value="Diabetes Panel" class="lab-spec"> Diabetes Panel</label>
+                <label style="display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;"><input
+                    type="checkbox" value="Pregnancy Tests" class="lab-spec"> Pregnancy Tests</label>
+                <label style="display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;"><input
+                    type="checkbox" value="Lipid Profile" class="lab-spec"> Lipid Profile</label>
+                <label style="display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;"><input
+                    type="checkbox" value="Liver Function" class="lab-spec"> Liver Function</label>
+                <label style="display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;"><input
+                    type="checkbox" value="Kidney Function" class="lab-spec"> Kidney Function</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Upload Certifications</label>
+              <div class="upload-zone" id="labDocZone" onclick="document.getElementById('labDocInput').click()"
+                ondragover="event.preventDefault();this.classList.add('dragover')"
+                ondragleave="this.classList.remove('dragover')" ondrop="handleLabDocDrop(event)">
+                <div class="uz-icon"></div>
+                <div class="uz-text">Click or drag files here</div>
+                <div class="uz-hint">FDA license, accreditation docs, ISO certification (PDF, JPG, PNG  max 5MB each)
+                </div>
+              </div>
+              <input type="file" id="labDocInput" multiple accept=".pdf,.jpg,.jpeg,.png" style="display:none;"
+                onchange="handleLabDocUpload(event)">
+              <div class="upload-preview" id="labDocPreview"></div>
+            </div>
+
+            <button class="btn-primary" style="width:100%;justify-content:center;"
+              onclick="submitLabRegistration()">Register Laboratory  </button>
+          </div>
+
+          <div class="lab-info">
+            <div class="ai-card">
+              <h3>Lab Partner Requirements</h3>
+              <p>To join CallAMedic as a partner lab, you need:</p>
+              <ul>
+                <li>Valid FDA Ghana laboratory license</li>
+                <li>ISO 15189 or equivalent accreditation</li>
+                <li>Qualified lab technicians on staff</li>
+                <li>Ability to process samples within 24 hours</li>
+                <li>Location accessible for sample drop-off</li>
+              </ul>
+            </div>
+            <div class="ai-card">
+              <h3>How it works</h3>
+              <p>Once registered as a partner lab:</p>
+              <ul>
+                <li>Home-sampled specimens are delivered to your facility</li>
+                <li>Results are uploaded to the patient's secure portal</li>
+                <li>Payments are released from escrow within 48 hours</li>
+                <li>Patient ratings build your lab's profile</li>
+              </ul>
+            </div>
+            <div class="ai-card">
+              <h3>Payout schedule</h3>
+              <p>Test fees are held in escrow and released once results are delivered to the patient. CallAMedic charges
+                a 5% platform fee on each completed test order.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head" style="margin-top:48px;">
+          <span class="section-eyebrow">Registered Laboratories</span>
+          <h2 class="section-title">Trusted labs, closer to home.</h2>
+        </div>
+        <div class="lab-grid" id="labGrid">
+          <!-- Labs injected by JS -->
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== RECORDS TAB ===== -->
+  <div class="tab-content" id="tab-records">
+    <section class="section">
+      <div class="wrap">
+        <h2 class="section-title">Keep your care in one place.</h2>
+        <p class="section-sub">Your bookings, orders, medical history, and support  all in one place.</p>
+
+        <div class="records-header" id="recordsHeader"></div>
+
+        <div class="records-grid">
+          <!-- Profile & Settings -->
+          <div class="records-section">
+            <h4>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              Profile
+            </h4>
+            <div id="recordsProfile"></div>
+          </div>
+
+          <!-- Booking History -->
+          <div class="records-section">
+            <h4>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              Booking History
+            </h4>
+            <div id="recordsBookings"></div>
+          </div>
+
+          <!-- Order History -->
+          <div class="records-section">
+            <h4>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
+              Order History
+            </h4>
+            <div id="recordsOrders"></div>
+          </div>
+
+          <!-- Documents & Test Results -->
+          <div class="records-section">
+            <h4>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+              Documents & Test Results
+            </h4>
+            <div id="recordsDocs"></div>
+          </div>
+        </div>
+
+        <!-- Medical Records -->
+        <div style="margin-top:36px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+            <div>
+              <h3 style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--teal-900);">Medical Records
+              </h3>
+              <p style="font-size:13px;color:var(--ink-soft);margin-top:2px;">Test results, prescriptions, diagnoses,
+                vitals, and allergies.</p>
+            </div>
+            <button class="records-upload-btn" onclick="openAddMedRecord()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              Add Record
+            </button>
+          </div>
+          <div class="med-grid" id="medRecordsGrid"></div>
+        </div>
+
+        <!-- Complaints -->
+        <div style="margin-top:36px;">
+          <h3 style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--teal-900);margin-bottom:4px;">
+            Complaints & Feedback</h3>
+          <p style="font-size:13px;color:var(--ink-soft);margin-bottom:20px;">Report issues with services,
+            professionals, or platform experience.</p>
+
+          <div class="complaint-form">
+            <h4>Submit a Complaint</h4>
+            <div class="form-group">
+              <label class="form-label" for="complaintCategory">Category</label>
+              <select class="form-select" id="complaintCategory">
+                <option value="">Select category</option>
+                <option value="Service Quality">Service Quality</option>
+                <option value="Professional Conduct">Professional Conduct</option>
+                <option value="Payment Issue">Payment Issue</option>
+                <option value="Late / No-Show">Late / No-Show</option>
+                <option value="Medication Issue">Medication Issue</option>
+                <option value="Platform Bug">Platform Bug</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="complaintRef">Related Booking / Order Ref (optional)</label>
+              <input type="text" class="form-input" id="complaintRef" placeholder="e.g. CM-BK-000000 or CM-OR-000000">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="complaintTitle">Subject</label>
+              <input type="text" class="form-input" id="complaintTitle" placeholder="Brief summary of the issue">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="complaintDesc">Description</label>
+              <textarea class="form-textarea" id="complaintDesc" rows="4"
+                placeholder="Describe the issue in detail..."></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Attach Evidence (optional)</label>
+              <div class="upload-zone" id="complaintDocZone"
+                onclick="document.getElementById('complaintDocInput').click()"
+                ondragover="event.preventDefault();this.classList.add('dragover')"
+                ondragleave="this.classList.remove('dragover')"
+                ondrop="event.preventDefault();this.classList.remove('dragover')">
+                <div class="uz-icon"></div>
+                <div class="uz-text">Click or drag files here</div>
+                <div class="uz-hint">Screenshots, receipts, or photos (JPG, PNG, PDF  max 5MB)</div>
+              </div>
+              <input type="file" id="complaintDocInput" accept=".jpg,.jpeg,.png,.pdf" style="display:none;"
+                onchange="handleComplaintDoc(event)">
+              <div id="complaintDocPreview" style="margin-top:8px;"></div>
+            </div>
+            <button class="btn-primary" style="width:100%;justify-content:center;" onclick="submitComplaint()">Submit
+              Complaint  </button>
+          </div>
+
+          <div id="complaintList"></div>
+        </div>
+
+        <!-- Help Desk -->
+        <div style="margin-top:36px;">
+          <h3 style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--teal-900);margin-bottom:4px;">Help
+            Desk</h3>
+          <p style="font-size:13px;color:var(--ink-soft);margin-bottom:4px;">Get answers, contact support, or track your
+            tickets.</p>
+          <div class="help-grid">
+            <!-- FAQ -->
+            <div class="help-panel">
+              <h4>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+                Frequently Asked Questions
+              </h4>
+              <div id="faqList"></div>
+            </div>
+
+            <!-- Contact & Tickets -->
+            <div class="help-panel">
+              <h4>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+                Contact Support
+              </h4>
+              <div class="help-contact-row">
+                <div class="hc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg></div>
+                <div class="hc-info"><span class="hc-label">Phone Support</span><span class="hc-value">+233 30 274 0000
+                     Mon 8AM</span></div>
+              </div>
+              <div class="help-contact-row">
+                <div class="hc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg></div>
+                <div class="hc-info"><span class="hc-label">Email</span><span
+                    class="hc-value">support@callamedic.co.gh</span></div>
+              </div>
+              <div class="help-contact-row">
+                <div class="hc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg></div>
+                <div class="hc-info"><span class="hc-label">Office</span><span class="hc-value">14 Independence Ave,
+                    Accra, Ghana</span></div>
+              </div>
+              <div class="help-contact-row">
+                <div class="hc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="2" y1="12" x2="22" y2="12" />
+                    <path
+                      d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                  </svg></div>
+                <div class="hc-info"><span class="hc-label">Website</span><span
+                    class="hc-value">www.callamedic.co.gh</span></div>
+              </div>
+
+              <div class="help-ticket">
+                <h5>Your Support Tickets</h5>
+                <div id="helpTicketList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- CART MODAL -->
+  <div class="modal-overlay" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
+    <div class="modal">
+      <button class="modal-close" onclick="closeCartModal()" aria-label="Close cart"></button>
+      <h2 id="cartModalTitle">Your Cart</h2>
+      <div id="cartModalItems"></div>
+      <div id="cartModalTotals" style="display:none;">
+        <div class="summary-row"><span>Subtotal</span><span id="modalSubtotal">GHS 0</span></div>
+        <div class="summary-row"><span>Delivery</span><span id="modalDelivery">GHS 15</span></div>
+        <div class="summary-row total"><span>Total</span><span id="modalTotal">GHS 15</span></div>
+        <button class="btn-primary" style="width:100%;justify-content:center;margin-top:16px;"
+          onclick="checkoutCart();closeCartModal();">Checkout  </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK BOOK: a faster, second path to booking from anywhere on the site -->
+  <button class="quick-book-fab" onclick="openQuickBook()">
+    <span class="qb-dot"></span> <span class="qb-label">Need care now?</span>
+  </button>
+
+  <div class="modal-overlay" id="quickBookModal" role="dialog" aria-modal="true"
+    onclick="if(event.target===this) closeQuickBook()">
+    <div class="modal qb-modal">
+      <button class="modal-close" onclick="closeQuickBook()" aria-label="Close"></button>
+      <h3 style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--teal-900);">How can we support you today?
+      </h3>
+      <p style="font-size:13px;color:var(--ink-soft);margin-top:4px;">Choose what feels closest to what you need, and we will guide you to the right next step.
+        form with it pre-selected.</p>
+      <div class="qb-grid">
+        <div class="qb-opt" onclick="quickBookGo('Wound Care')"><b> Wound Care</b><span>From GHS 180</span></div>
+        <div class="qb-opt" onclick="quickBookGo('General Consultation')"><b> Consultation</b><span>From GH
+            240</span></div>
+        <div class="qb-opt" onclick="quickBookGo('Lab Sampling')"><b> Lab Sampling</b><span>From GHS 120</span></div>
+        <div class="qb-opt" onclick="quickBookGo('Elder Care')"><b> Elder Care</b><span>From GHS 190</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL (full-size photo viewer, for ID verification) -->
+  <div class="modal-overlay" id="lightboxModal" role="dialog" aria-modal="true"
+    onclick="if(event.target===this) closeLightbox()">
+    <div class="modal lightbox-modal">
+      <button class="modal-close" onclick="closeLightbox()" aria-label="Close"></button>
+      <img id="lightboxImg" src="" alt="Full size photo">
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <!-- SUCCESS MODAL -->
+  <div class="modal-overlay" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="modal">
+      <button class="modal-close" onclick="closeSuccessModal()" aria-label="Close"></button>
+      <div class="modal-success">
+        <div class="ms-icon" id="successIcon"></div>
+        <h3 id="successTitle">Success!</h3>
+        <p id="successMsg">Your action was completed successfully.</p>
+        <button class="btn-primary" style="margin-top:20px;" onclick="closeSuccessModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD DRUG MODAL -->
+  <div class="modal-overlay" id="addDrugModal" role="dialog" aria-modal="true" aria-labelledby="addDrugTitle">
+    <div class="modal" style="max-width:540px;">
+      <button class="modal-close" onclick="closeAddDrugModal()" aria-label="Close"></button>
+      <h2 id="addDrugTitle">Add New Drug</h2>
+      <div class="form-group" style="text-align:center;">
+        <label class="form-label" style="text-align:left;">Drug Image</label>
+        <div class="photo-upload-circle" id="newDrugImgUpload"
+          onclick="document.getElementById('newDrugImgInput').click()" style="width:90px;height:90px;">
+          <div id="newDrugImgPlaceholder">
+            <div class="pa-icon"></div>
+            <div class="pa-text">Upload</div>
+          </div>
+          <img id="newDrugImgPreview" style="display:none;" alt="Drug">
+        </div>
+        <input type="file" id="newDrugImgInput" accept="image/*" style="display:none;"
+          onchange="handleNewDrugImage(event)">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="newDrugName">Drug Name</label>
+        <input type="text" class="form-input" placeholder="e.g. Paracetamol" id="newDrugName">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="newDrugGeneric">Generic / Dosage</label>
+        <input type="text" class="form-input" placeholder="e.g. Acetaminophen 500mg" id="newDrugGeneric">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="newDrugCategory">Category</label>
+          <select class="form-select" id="newDrugCategory">
+            <option value="pain">Pain Relief</option>
+            <option value="antibiotics">Antibiotics</option>
+            <option value="chronic">Chronic Care</option>
+            <option value="vitamins">Vitamins</option>
+            <option value="firstaid">First Aid</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="newDrugPrice">Price (GH</label>
+          <input type="number" class="form-input" placeholder="0" id="newDrugPrice" min="1">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="newDrugDesc">Description</label>
+        <textarea class="form-textarea" placeholder="Brief description of the medication..." id="newDrugDesc"
+          style="min-height:70px;"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="newDrugStock">Stock Quantity</label>
+          <input type="number" class="form-input" placeholder="0" id="newDrugStock" min="0">
+        </div>
+        <div class="form-group" style="display:flex;align-items:end;">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;padding-bottom:12px;">
+            <input type="checkbox" id="newDrugRx" style="width:16px;height:16px;"> Prescription Required
+          </label>
+        </div>
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center;margin-top:8px;" onclick="addNewDrug()">Add
+        Drug  </button>
+    </div>
+  </div>
+
+  <!-- TRACKING MODAL -->
+  <div class="modal-overlay" id="trackingModal" role="dialog" aria-modal="true" aria-labelledby="trackingTitle">
+    <div class="modal" style="max-width:600px;">
+      <button class="modal-close" onclick="closeTrackingModal()" aria-label="Close"></button>
+      <h2 id="trackingTitle">Track Your Order</h2>
+      <div class="tracker">
+        <div class="tracker-card">
+          <div class="tracker-header">
+            <div>
+              <h3 id="trackServiceName">Order</h3>
+              <div style="font-size:13px;color:var(--ink-soft);margin-top:4px;" id="trackProName"></div>
+            </div>
+            <span class="tracker-ref" id="trackRef">CM-OR-000000</span>
+          </div>
+
+          <!-- Escrow Status -->
+          <div class="escrow-bar" id="escrowBar">
+            <div>
+              <span class="escrow-label">Escrow Status</span>
+              <span class="escrow-badge held" id="escrowBadge"><span class="eb-dot"></span><span
+                  id="escrowBadgeText">Payment Held</span></span>
+            </div>
+            <div class="escrow-amount" id="escrowAmount">GHS 0</div>
+          </div>
+
+          <!-- Order Items -->
+          <div class="track-items" id="trackItemsWrap">
+            <div class="track-items-header" id="trackItemsHeader">Items Ordered</div>
+            <div id="trackItemsList"></div>
+          </div>
+
+          <!-- Payment Breakdown -->
+          <div class="track-payment" id="trackPaymentWrap">
+            <div class="tp-row"><span>Subtotal</span><span id="tpSubtotal">GHS 0</span></div>
+            <div class="tp-row"><span>Delivery</span><span id="tpDelivery">GHS 0</span></div>
+            <div class="tp-row tp-total"><span>Total (held in escrow)</span><span id="tpTotal">GHS 0</span></div>
+          </div>
+
+          <!-- Timeline -->
+          <div class="timeline" id="trackingTimeline"></div>
+
+          <!-- Confirm Delivery -->
+          <div id="trackActions"></div>
+
+          <div style="margin-top:16px;text-align:center;">
+            <button class="btn-ghost btn-sm" onclick="closeTrackingModal()">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div class="modal-overlay" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal" style="max-width:440px;">
+      <button class="modal-close" onclick="closeAuthModal()" aria-label="Close"></button>
+      <h2 id="authModalTitle" style="text-align:center;margin-bottom:20px;">Welcome to CallAMedic</h2>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="authTabLogin" onclick="switchAuthTab('login')">Sign In</button>
+        <button class="auth-tab" id="authTabSignup" onclick="switchAuthTab('signup')">Create Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <form class="auth-form active" id="authLoginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label" for="loginEmail">Email Address</label>
+          <input type="email" class="form-input" id="loginEmail" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">Password</label>
+          <input type="password" class="form-input" id="loginPassword" placeholder="Enter your password" required>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-size:13px;">
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
+            <input type="checkbox" id="rememberMe"> Remember me
+          </label>
+          <a href="#" style="color:var(--teal-800);text-decoration:none;font-weight:500;">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">Sign In  </button>
+        <div class="auth-divider">or continue with</div>
+        <button type="button" class="auth-social-btn" onclick="socialLogin('google')">
+          <svg width="18" height="18" viewBox="0 0 24 24">
+            <path
+              d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"
+              fill="#4285F4" />
+            <path
+              d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+              fill="#34A853" />
+            <path
+              d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+              fill="#FBBC05" />
+            <path
+              d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+              fill="#EA4335" />
+          </svg>
+          Google
+        </button>
+      </form>
+
+      <!-- Signup Form -->
+      <form class="auth-form" id="authSignupForm" onsubmit="handleSignup(event)">
+        <div class="form-group">
+          <label class="form-label" for="signupName">Full Name</label>
+          <input type="text" class="form-input" id="signupName" placeholder="Kwame Asante" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signupEmail">Email Address</label>
+          <input type="email" class="form-input" id="signupEmail" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signupPhone">Phone Number</label>
+          <input type="tel" class="form-input" id="signupPhone" placeholder="024 XXX XXXX" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signupPassword">Password</label>
+          <input type="password" class="form-input" id="signupPassword" placeholder="Min 8 characters" required
+            minlength="8">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signupConfirm">Confirm Password</label>
+          <input type="password" class="form-input" id="signupConfirm" placeholder="Re-enter password" required>
+        </div>
+        <label
+          style="display:flex;align-items:flex-start;gap:8px;font-size:13px;margin-bottom:20px;cursor:pointer;line-height:1.4;">
+          <input type="checkbox" id="agreeTerms" required style="margin-top:3px;">
+          I agree to the <a href="#" style="color:var(--teal-800);">Terms of Service</a> and <a href="#"
+            style="color:var(--teal-800);">Privacy Policy</a>
+        </label>
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">Create Account  </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PAYMENT MODAL -->
+  <div class="modal-overlay" id="paymentModal" role="dialog" aria-modal="true" aria-labelledby="payModalTitle">
+    <div class="modal" style="max-width:520px;">
+      <button class="modal-close" onclick="closePaymentModal()" aria-label="Close">&times;</button>
+
+      <!-- Payment Form View -->
+      <div id="payFormView">
+        <div class="pay-header">
+          <div class="pay-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="1" y="4" width="22" height="16" rx="2" />
+              <line x1="1" y1="10" x2="23" y2="10" />
+            </svg>
+          </div>
+          <h2 id="payModalTitle">Pay for Service</h2>
+          <p id="payModalSubtitle">Secure payment via escrow protection</p>
+        </div>
+
+        <!-- Summary -->
+        <div class="pay-summary" id="paySummary">
+          <div class="ps-row"><span>Service</span><span id="paySvcName"></span></div>
+          <div class="ps-row"><span>Professional</span><span id="payProName"></span></div>
+          <div class="ps-row"><span>Date & Time</span><span id="payDateTime"></span></div>
+          <div class="ps-row"><span>Service fee</span><span id="paySvcFee">GHS 0</span></div>
+          <div class="ps-row"><span>Platform fee (5%)</span><span id="payPlatFee">GHS 0</span></div>
+          <div class="ps-row ps-total"><span>Total to pay</span><span id="payTotal">GHS 0</span></div>
+        </div>
+
+        <!-- Payment Methods -->
+        <div class="pay-methods">
+          <label class="form-label">Select Payment Method</label>
+          <div class="pay-method-grid">
+            <button class="pay-method selected" data-method="momo" onclick="selectPayMethod(this)">
+              <div class="pm-icon momo"></div>
+              <span>MTN MoMo</span>
+            </button>
+            <button class="pay-method" data-method="telecel" onclick="selectPayMethod(this)">
+              <div class="pm-icon telecel"></div>
+              <span>Telecel Cash</span>
+            </button>
+            <button class="pay-method" data-method="at" onclick="selectPayMethod(this)">
+              <div class="pm-icon at"></div>
+              <span>AT Money</span>
+            </button>
+            <button class="pay-method" data-method="bank" onclick="selectPayMethod(this)">
+              <div class="pm-icon bank"></div>
+              <span>Bank Transfer</span>
+            </button>
+            <button class="pay-method" data-method="cash" onclick="selectPayMethod(this)">
+              <div class="pm-icon cash"></div>
+              <span>Cash on Visit</span>
+            </button>
+          </div>
+
+          <!-- Mobile Money phone input -->
+          <div class="pay-phone-row show" id="payPhoneRow">
+            <label for="payPhone">Mobile Money Number</label>
+            <input type="tel" id="payPhone" placeholder="024 XXX XXXX">
+            <div class="pay-phone-hint">You will receive a prompt on your phone to authorize this payment.</div>
+          </div>
+
+          <!-- Bank transfer details -->
+          <div class="pay-bank-details" id="payBankDetails">
+            <div class="bd-row"><span>Bank</span><span>Ecobank Ghana</span></div>
+            <div class="bd-row"><span>Account Name</span><span>CallAMedic Ltd</span></div>
+            <div class="bd-row"><span>Account Number</span><span>144 100 200 4831</span></div>
+            <div class="bd-row"><span>Branch</span><span>Osu, Accra</span></div>
+            <div class="bd-row"><span>Reference</span><span id="payBankRef">CM-BK-000000</span></div>
+            <div class="pay-phone-hint" style="margin-top:10px;">Transfer the exact amount and include your reference
+              number. Payment confirmed within 2 hours during business hours.</div>
+          </div>
+        </div>
+
+        <button class="pay-btn" id="payBtn" onclick="processPayment()">
+          <span class="pay-btn-text">Pay GHS 0 Now</span>
+          <span class="spinner"></span>
+        </button>
+        <div class="pay-secure">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          Secured with 256-bit encryption  Escrow protected
+        </div>
+      </div>
+
+      <!-- Receipt View (hidden initially) -->
+      <div id="payReceiptView" style="display:none;">
+        <div class="pay-receipt">
+          <div class="pr-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+          <h3>Payment Successful</h3>
+          <p id="payReceiptMsg">Your payment has been processed and held in escrow.</p>
+          <div class="pr-ref" id="payReceiptRef">CM-BK-000000</div>
+          <div class="pr-details" id="payReceiptDetails">
+            <!-- Filled by JS -->
+          </div>
+          <button class="btn-primary" style="width:100%;justify-content:center;margin-top:20px;"
+            onclick="closePaymentModal();completeBookingAfterPayment(window._payContext);">Track My Booking  </button>
+          <button class="btn-ghost" style="width:100%;justify-content:center;margin-top:10px;"
+            onclick="closePaymentModal();">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD MEDICAL RECORD MODAL -->
+  <div class="modal-overlay" id="addMedRecordModal" role="dialog" aria-modal="true" aria-labelledby="addMedTitle">
+    <div class="modal" style="max-width:540px;">
+      <button class="modal-close" onclick="closeAddMedRecord()" aria-label="Close">&times;</button>
+      <h2 id="addMedTitle"
+        style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--teal-900);margin-bottom:20px;">Add
+        Medical Record</h2>
+      <div class="form-group">
+        <label class="form-label" for="medRecType">Record Type</label>
+        <select class="form-select" id="medRecType">
+          <option value="">Select type</option>
+          <option value="lab">Lab / Test Result</option>
+          <option value="rx">Prescription</option>
+          <option value="diag">Diagnosis</option>
+          <option value="vitals">Vitals / Measurements</option>
+          <option value="allergy">Allergy / Condition</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="medRecTitle">Title</label>
+        <input type="text" class="form-input" id="medRecTitle" placeholder="e.g. Blood Sugar Test, Malaria Diagnosis">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="medRecDate">Date</label>
+        <input type="date" class="form-input" id="medRecDate">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="medRecProvider">Provider / Facility (optional)</label>
+        <input type="text" class="form-input" id="medRecProvider" placeholder="e.g. Korle-Bu Teaching Hospital">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="medRecBody">Details</label>
+        <textarea class="form-textarea" id="medRecBody" rows="3"
+          placeholder="Enter results, dosage, diagnosis notes, or measurements..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="medRecTags">Tags (comma-separated, optional)</label>
+        <input type="text" class="form-input" id="medRecTags" placeholder="e.g. fasting, urgent, follow-up">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Attachment (optional)</label>
+        <div class="upload-zone" onclick="document.getElementById('medRecImgInput').click()" style="padding:20px;">
+          <div class="uz-icon"></div>
+          <div class="uz-text">Upload lab report, prescription photo, or scan</div>
+        </div>
+        <input type="file" id="medRecImgInput" accept="image/*,.pdf" style="display:none;"
+          onchange="previewMedRecImage(event)">
+        <div id="medRecImgPreview" style="margin-top:8px;"></div>
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center;" onclick="saveMedRecord()">Save Record
+         </button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"><span class="t-icon"></span><span id="toastMsg"></span></div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <div class="foot-brand">CallAMedic</div>
+          <p class="foot-desc">A verification-first home healthcare marketplace for Ghana, connecting licensed
+            professionals with households that need care at home.</p>
+        </div>
+        <div class="foot-col">
+          <h5>Platform</h5>
+          <a href="#" onclick="switchTab('home')">Home</a>
+          <a href="#" onclick="switchTab('booking')">Book a Visit</a>
+          <a href="#" onclick="switchTab('pharmacy')">Pharmacy</a>
+          <a href="#" onclick="switchTab('labs')">Labs</a>
+        </div>
+        <div class="foot-col">
+          <h5>For professionals</h5>
+          <a href="#" onclick="switchTab('apply')">Apply to join</a>
+          <a href="#">License requirements</a>
+          <a href="#">Payout schedule</a>
+        </div>
+        <div class="foot-col">
+          <h5>For laboratories</h5>
+          <a href="#" onclick="switchTab('labs')">Register lab</a>
+          <a href="#">FDA requirements</a>
+          <a href="#">Sample handling guide</a>
+        </div>
+        <div class="foot-col">
+          <h5>Trust &amp; safety</h5>
+          <a href="#">Police clearance policy</a>
+          <a href="#">Dispute resolution</a>
+          <a href="#">Report an incident</a>
+        </div>
+      </div>
+      <div class="foot-sitemap">
+        <div class="foot-sitemap-title">Sitemap</div>
+        <div class="foot-sitemap-links">
+          <a href="index.html">Home</a>
+          <span class="sitemap-sep">|</span>
+          <a href="about.html">About</a>
+          <span class="sitemap-sep">|</span>
+          <a href="booking.html">Book a Visit</a>
+          <span class="sitemap-sep">|</span>
+          <a href="pharmacy.html">Pharmacy</a>
+          <span class="sitemap-sep">|</span>
+          <a href="labs.html">Labs</a>
+          <span class="sitemap-sep">|</span>
+          <a href="professionals.html">Apply as Pro</a>
+          <span class="sitemap-sep">|</span>
+          <a href="contact.html">Contact</a>
+          <span class="sitemap-sep">|</span>
+          <a href="records.html">My Records</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span> 2026 CallAMedic  student concept prototype.</span>
+        <span>Built on N&amp;MC Ghana verification standards.</span>
+      </div>
+
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+
+</html>
+
